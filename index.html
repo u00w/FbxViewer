@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive 3D Character Viewer</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { margin: 0; overflow: hidden; font-family: sans-serif; background-color: #2c3e50; color: white; }
+        #container { width: 100vw; height: 100vh; display: block; }
+        #ui-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 8px;
+            pointer-events: auto;
+        }
+        #drop-zone {
+            border: 2px dashed #ccc;
+            border-radius: 20px;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0,0,0,0.7);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        #drop-zone.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #drop-text {
+            font-size: 2em;
+            color: white;
+            pointer-events: none;
+        }
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+            display: none;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+    <!-- Import maps polyfill -->
+    <script async src="https://unpkg.com/es-module-shims@1.8.0/dist/es-module-shims.js"></script>
+    
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+                "fflate": "https://unpkg.com/fflate@0.8.0/lib/browser.module.js"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="ui-container">
+        <h2>3D Model Viewer</h2>
+        <p>Upload an .fbx file to view it.</p>
+        <input type="file" id="file-input" accept=".fbx">
+        <p style="font-size: 0.8em; margin-top: 10px;">Or drag and drop anywhere.</p>
+        
+        <div id="animation-container" style="display:none; margin-top: 15px;">
+            <label for="animation-select">Animation:</label>
+            <select id="animation-select" style="width: 100%; padding: 5px; margin-top: 5px;"></select>
+        </div>
+
+        <div id="controls-info" style="display:none; margin-top: 15px;">
+            <p><strong>Controls:</strong></p>
+            <ul>
+                <li>Left Click: Rotate</li>
+                <li>Right Click: Pan</li>
+                <li>Scroll: Zoom</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="drop-zone">
+        <div id="drop-text">Drop FBX file here</div>
+    </div>
+
+    <div id="loading" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <div id="container"></div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
